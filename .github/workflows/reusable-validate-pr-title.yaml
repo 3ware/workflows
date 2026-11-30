@@ -30,8 +30,12 @@ jobs:
       group: pr-title-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}
       cancel-in-progress: false
     env:
-      # Re-run checks when the PR title is corrected, except on renovate PRs
-      RERUN_CHECKS: ${{ github.event.action == 'edited' && github.event.changes.title.from != null && github.event.pull_request.user.login != 'renovate[bot]' }}
+      # Re-run checks when the PR title is corrected, except on renovate PRs or release PRs
+      RERUN_CHECKS: >-
+        ${{ github.event.action == 'edited'
+          && github.event.changes.title.from != null
+          && github.event.pull_request.user.login != 'renovate[bot]'
+          && github.event.pull_request.head.ref != 'release-please--branches--main' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
