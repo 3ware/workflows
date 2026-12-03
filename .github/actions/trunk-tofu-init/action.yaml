@@ -96,6 +96,11 @@ runs:
         dirs=$(jq -r '.[]' <<<"${IAC_DIRS}")
 
         while IFS= read -r dir; do
+            if [[ ! -d "${GITHUB_WORKSPACE}/${dir}" ]]; then
+              echo "Skipping deleted directory: ${dir}"
+              continue
+            fi
+
           echo "Initializing OpenTofu in directory: ${dir}"
           tofu -chdir="${GITHUB_WORKSPACE}/${dir}" init -backend=false -input=false -lockfile=readonly
         done <<<"${dirs}"
