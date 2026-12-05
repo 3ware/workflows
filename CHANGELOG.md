@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.0](https://github.com/3ware/workflows/compare/v6.1.0...v7.0.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **actions:** Create reusable PR Checks workflow ([#224](https://github.com/3ware/workflows/issues/224))
+
+### Features
+
+* **actions:** Create reusable PR Checks workflow ([#224](https://github.com/3ware/workflows/issues/224)) ([1db2305](https://github.com/3ware/workflows/commit/1db2305418ed1924ba1f64cf5e259b42eb46ae35))
+* **pr-title:** Exclude release-please from re-run checks ([#218](https://github.com/3ware/workflows/issues/218)) ([9e58113](https://github.com/3ware/workflows/commit/9e581132a18f397ee1f7a9aa8c4c7afade94b90b))
+
+
+### Bug Fixes
+
+* **actions:** Skip tofu initialization for deleted directories ([#221](https://github.com/3ware/workflows/issues/221)) ([0a5a835](https://github.com/3ware/workflows/commit/0a5a835fa5ae811ce83a68eb518ae55911dc8605))
+
 ## [6.1.0](https://github.com/3ware/workflows/compare/v6.0.0...v6.1.0) (2026-11-27)
 
 
