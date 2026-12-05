@@ -1,6 +1,6 @@
 # 3ware reusable workflows
 
-[![GitHub release](https://img.shields.io/github/release/3ware/workflows?include_prereleases=&sort=semver&color=green)](https://github.com/3ware/workflows/releases/) [![issues - workflows](https://img.shields.io/github/issues/3ware/workflows)](https://github.com/3ware/workflows/issues) [![CI](https://img.shields.io/github/actions/workflow/status/3ware/workflows/pr-check.yaml?label=CI&logo=githubactions&logoColor=white)](https://github.com/3ware/workflows/actions/workflows/pr-check.yaml)
+[![GitHub release](https://img.shields.io/github/release/3ware/workflows?include_prereleases=&sort=semver&color=green)](https://github.com/3ware/workflows/releases/) [![issues - workflows](https://img.shields.io/github/issues/3ware/workflows)](https://github.com/3ware/workflows/issues) [![CI](https://img.shields.io/github/actions/workflow/status/3ware/workflows/pull-request-ci.yaml?label=CI&logo=githubactions&logoColor=white)](https://github.com/3ware/workflows/actions/workflows/pull-request-ci.yaml)
 
 Contains [GitHub Action](https://docs.github.com/en/actions) [reusable workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows) and [composite actions](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action) that can be consumed by other repositories.
 
