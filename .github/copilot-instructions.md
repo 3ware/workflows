@@ -22,6 +22,16 @@ This repository publishes reusable GitHub Actions workflows and composite action
 - Use conventional pull request titles. They become the squashed commit message and are used by release-please to determine release notes and version bumps.
 - Follow `.editorconfig` and keep changes focused on the requested workflow or action.
 
+### Code Ownership
+
+- CODEOWNERS assigns `@3ware/repo-maintainers` by default, with explicit exceptions for paths without a designated owner.
+- Keep the paths without a designated code owner in CODEOWNERS and the PR Check `path-filters` list in sync.
+
+### Linting and Formatting
+
+- Keep repo-specific linter configs in `.trunk/configs/`, rather than the repository root.
+- For linters shared by Trunk and CodeRabbit, keep CodeRabbit’s tool disabled where Trunk owns the corresponding check.
+
 ## Project structure
 
 - `.github/workflows/reusable-*.yaml`: reusable workflows published for callers.

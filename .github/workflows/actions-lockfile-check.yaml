@@ -1,4 +1,4 @@
-name: Actions Lockfile Check
+name: Actions Lockfile Validation
 
 on:
   pull_request:
@@ -18,24 +18,21 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify Lockfile
+    name: Lockfile Check
     permissions:
       contents: read
     runs-on: ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
-      - name: Install GH Actions Lock Extension
-        run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
-
       - name: Verify Lockfile
-        run: gh actions-lock
+        id: verify-lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          args: --no-interactive
 
   update:
     needs: verify
@@ -47,25 +44,23 @@ jobs:
       contents: read # Required to checkout the repository
     runs-on: ubuntu-latest # Uses Docker container; cannot use ubuntu-slim
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-
-      - name: Install GH Actions Lock Extension
-        run: gh extension install github/gh-actions-lock --pin "$(<.github/gh-actions-lock.version)"
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Update Lockfile
-        run: gh actions-lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          args: --no-interactive --no-onboard
 
       # Workflow triggered by GITHUB_TOKEN require manual approval
-      # Use threeware-release application token for lockfile commits
+      # Use 3ware application token for lockfile commits
       - name: Get GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
           private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}
