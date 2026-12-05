@@ -5,5 +5,9 @@ knowledge_base:
 reviews:
   path_filters:
     - .github/actions/**
+    - .github/CODEOWNERS
     - .github/README.md
+    - .github/renovate.json5
     - .github/workflows/**
+    - .trunk/**
+    - .coderabbit.yaml

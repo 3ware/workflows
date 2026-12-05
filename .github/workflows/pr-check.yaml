@@ -32,17 +32,15 @@ jobs:
 
   enforce-all-checks:
     name: Status Checks
-    # Run on every event except PR title edits
-    # validate-pr-title will re-run checks after title corrections
-    # Ensures this required check runs when release-please edits the PR body
-    if: github.event.changes.title.from == null
     permissions:
       checks: read # Required to read the status of checks on the PR
     runs-on: ubuntu-latest # Requires timeout longer than 15 minutes; cannot use ubuntu-slim
     timeout-minutes: 30
     concurrency:
-      group: checks-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}
-      # bots often trigger edited and synchronize events close together, so this
+      # edited events use their own group so a pending edit run cannot replace a pending
+      # synchronize run, which auto-approve depends on
+      group: checks-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}-${{ github.event.action == 'edited' && 'edit' || 'push' }}
+      # bots often push commits and edit PRs close together, so this
       # job should not be cancelled if it is already running
       cancel-in-progress: false
     steps:
@@ -51,11 +49,15 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # The Checks API returns display names here, not workflow-qualified job names.
-          ignore_pattern: ^(Status Checks|Approve PR)$
+          ignore_pattern: ^(Status Checks|Approve PR|CodeRabbit)$
 
   auto-approve-pr:
     needs: enforce-all-checks
+    # See: https://github.com/lekman/auto-approve-action/issues/42
+    # Currently the action will exit with an error if it declines to approve
+    # Set conditions to avoid this
     # auto-approve should only run on PRs created by bots and not on release-please branches
+    # TODO: [#14]: Remove conditions once auto-approve-action#42 is resolved
     if: >-
       github.event.action != 'edited'
       && contains(fromJSON('["renovate[bot]", "3ware[bot]"]'), github.event.pull_request.user.login)
@@ -70,20 +72,38 @@ jobs:
       group: auto-approve-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}
       cancel-in-progress: true
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
+      - name: Check current labels
+        id: labels
+        # cspell:disable-next-line
+        uses: mheap/github-action-required-labels@v5.6.0
         with:
-          persist-credentials: false
+          mode: exactly
+          # Require exactly 0 review-required labels for auto-approve to proceed
+          count: 0
+          labels: review-required
+          # Keep the job successful when the label is present; output.status
+          # still reports failure - so auto-approval is skipped
+          exit_type: success
 
       - name: Auto approve
-        # Workaround for auto-approve-action#42: the action exits 1 when it declines to approve
-        if: ${{ !contains(github.event.pull_request.labels.*.name, 'review-required') }}
-        # cspell:disable-next-line
+        # The label check reports success only when review-required is absent
+        if: steps.labels.outputs.status == 'success'
+        # cspell: disable-next-line
         uses: lekman/auto-approve-action@v1
         with:
           allowed-authors: 3ware[bot], renovate[bot]
           github-token: ${{ secrets.GITHUB_TOKEN }}
           max-files-changed: "10"
+          # The action approves when ANY changed file matches (auto-approve-action#45), so this
+          # is not a gate on its own. CODEOWNERS is the control: the bot cannot satisfy code owner
+          # review, so only files without an owner can be approved. Keep in sync with CODEOWNERS.
+          path-filters: >-
+            .github/gh-actions-lock.version,
+            .github/workflows/actions-lockfile-check.yaml,
+            .github/workflows/lint.yaml,
+            .github/workflows/release.yaml,
+            .github/workflows/scheduled.yaml,
+            .github/workflows/trunk-upgrade.yaml,
+            .trunk/trunk.yaml
           merge-method: squash
-          path-filters: .github/gh-actions-lock.version,.github/workflows/**,.trunk/trunk.yaml
           required-labels: auto-merge
