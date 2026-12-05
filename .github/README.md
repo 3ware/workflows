@@ -9,7 +9,7 @@ Contains [GitHub Action](https://docs.github.com/en/actions) [reusable workflows
 
 - [3ware reusable workflows](#3ware-reusable-workflows)
   - [Reusable Workflows](#reusable-workflows)
-    - [Pull Request Title Validation](#pull-request-title-validation)
+    - [Pull Request Checks](#pull-request-checks)
       - [Inputs](#inputs)
       - [Secrets](#secrets)
       - [Permissions](#permissions)
@@ -26,31 +26,34 @@ Contains [GitHub Action](https://docs.github.com/en/actions) [reusable workflows
 
 ## Reusable Workflows
 
-### Pull Request Title Validation
+### Pull Request Checks
 
-Validate the pull request title conforms to the [conventional commit specification](https://www.conventionalcommits.org/en/v1.0.0/). This is important because all changes must be made through pull requests. Commits are _squashed_ when the pull request is merged and the pull request title is used as the commit message. Accurate release notes and version tags can be generated when commits follow the spec.
+Runs the pull request checks used by 3ware repositories: validates the title against the [conventional commit specification](https://www.conventionalcommits.org/en/v1.0.0/), waits for required status checks and auto-approves eligible bot pull requests.
 
 #### Inputs
 
-- `scopes` (optional) Newline delimited list of commit scopes. Defaults to empty.
+- `auto-approve-allowed-authors` (required). Comma-separated GitHub usernames permitted for auto-approval.
+- `auto-approve-path-filters` (required). Comma-separated file patterns passed to the auto-approve action. A matching changed file can make a pull request eligible; this is not a substitute for CODEOWNERS.
+- `pr-title-scopes` (optional). Newline-delimited list of allowed Conventional Commit scopes. Leave empty to allow any scope.
 
 #### Secrets
 
-GitHub App, with `contents:write` permission, required to trigger a check run when an incorrect pull request title is corrected.
+GitHub App credentials are required to trigger a check run when an incorrect pull request title is corrected. The App must have `contents: write` permission.
 
 - `github-app-id` (required)
 - `github-app-private-key` (required)
 
 #### Permissions
 
-- `contents: read`
+- `checks: read`
+- `contents: write`
 - `pull-requests: write`
 
 > [!WARNING]
-> Do not define a workflow-level concurrency group in the calling workflow. The reusable workflow already defines a job-level group per pull request.
+> Avoid defining a workflow-level concurrency group in the calling workflow. The reusable workflow manages concurrency for its jobs.
 
 ```yaml
-name: Example PR Workflow
+name: Pull Request CI
 
 on:
   pull_request:
@@ -60,16 +63,20 @@ on:
 permissions: {}
 
 jobs:
-  validate-pr-title:
-    name: Validate PR Title
+  pr-check:
+    name: PR Checks
     permissions:
-      contents: read
+      checks: read
+      contents: write
       pull-requests: write
-    uses: 3ware/workflows/.github/workflows/reusable-validate-pr-title.yaml@v6.0.0
+    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@v7.0.0
     with:
-      scopes: |
-        build
-        deps
+      auto-approve-allowed-authors: renovate[bot]
+      auto-approve-path-filters: >-
+        .github/gh-actions-lock.version,
+        .github/workflows/workflow.yaml
+      pr-title-scopes: |
+        actions
     secrets:
       github-app-id: ${{ secrets.GH_APP_ID }}
       github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}

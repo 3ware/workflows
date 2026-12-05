@@ -11,16 +11,16 @@
       "labels": ["reusable-workflow", "review-required"]
     },
     {
+      "description": "Action updates in reusable-pr-checks",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/reusable-pr-checks.yaml"],
+      "commitMessagePrefix": "feat(pr-checks){{#if isMajor}}!{{/if}}: "
+    },
+    {
       "description": "Action updates in reusable-trunk-code-quality",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/workflows/reusable-trunk-code-quality.yaml"],
       "commitMessagePrefix": "feat(trunk){{#if isMajor}}!{{/if}}: "
-    },
-    {
-      "description": "Action updates in reusable-validate-pr-title",
-      "matchManagers": ["github-actions"],
-      "matchFileNames": [".github/workflows/reusable-validate-pr-title.yaml"],
-      "commitMessagePrefix": "feat(pr-title){{#if isMajor}}!{{/if}}: "
     }
   ]
 }
