@@ -140,8 +140,8 @@ jobs:
         uses: poseidon/wait-for-status-checks@v0.7.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          # The Checks API returns display names here, not workflow-qualified job names.
-          ignore_pattern: ^(Status Checks|Approve PR|CodeRabbit)$
+          # Checks for reusable workflow jobs include the calling job's display name.
+          ignore_pattern: ^(?:PR Checks / )?(?:Status Checks|Auto-Approve PR|CodeRabbit)$
 
   auto-approve-pr:
     needs: enforce-all-checks
