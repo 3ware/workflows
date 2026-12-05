@@ -14,7 +14,7 @@
       "description": "Action updates in reusable-pr-checks",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/workflows/reusable-pr-checks.yaml"],
-      "commitMessagePrefix": "feat(pr-check){{#if isMajor}}!{{/if}}: "
+      "commitMessagePrefix": "feat(pr-checks){{#if isMajor}}!{{/if}}: "
     },
     {
       "description": "Action updates in reusable-trunk-code-quality",
