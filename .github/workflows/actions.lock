@@ -10,8 +10,8 @@ workflows:
         - 'planetscale/ghcommit-action@v0.2.22'
     '.github/workflows/lint.yaml': []
     '.github/workflows/pr-check.yaml':
-        - 'actions/checkout@v7.0.1'
         - 'lekman/auto-approve-action@v1'
+        - 'mheap/github-action-required-labels@v5.6.0'
         - 'poseidon/wait-for-status-checks@v0.7.0'
     '.github/workflows/release.yaml':
         - 'actions/create-github-app-token@v3.3.0'
@@ -98,6 +98,11 @@ dependencies:
         commit: 'sha1-b3018382ca039b53d238908238bd35d1fb14f8ee'
         owner_id: 16359027
         repo_id: 311281851
+    'mheap/github-action-required-labels@v5.6.0':
+        ref: 'v5.6.0'
+        commit: 'sha1-23e10fde7e062233401931a0eece796cd9bf3177'
+        owner_id: 59130
+        repo_id: 272521528
     'peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1':
         ref: 'v8.1.1'
         commit: 'sha1-5f6978faf089d4d20b00c7766989d076bb2fc7f1'
