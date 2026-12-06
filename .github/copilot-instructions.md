@@ -21,6 +21,7 @@ This repository publishes reusable GitHub Actions workflows and composite action
 - Pin third-party actions to explicit versions and keep `.github/workflows/actions.lock` up to date using the repository's action-lock process.
 - Use conventional pull request titles. They become the squashed commit message and are used by release-please to determine release notes and version bumps.
 - Follow `.editorconfig` and keep changes focused on the requested workflow or action.
+- Use British English spelling and grammar.
 
 ### Code Ownership
 

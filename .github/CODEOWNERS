@@ -1,8 +1,8 @@
 # Require review from repository maintainers for everything by default.
 * @3ware/repo-maintainers
 
-# Files below have no owner so pr-check can auto-approve them. Keep in sync with the
-# path-filters input of the Auto approve step in .github/workflows/pr-check.yaml
+# Files below have no owner so pull-request-ci can auto-approve them.
+# Keep in sync with auto-approve-path-filters in .github/workflows/pull-request-ci.yaml
 /.github/gh-actions-lock.version
 /.github/workflows/actions-lockfile-check.yaml
 /.github/workflows/lint.yaml
