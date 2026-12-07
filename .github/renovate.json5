@@ -18,18 +18,21 @@
       "description": "Action updates in reusable-pr-checks",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/workflows/reusable-pr-checks.yaml"],
+      "additionalBranchPrefix": "pr-checks-",
       "commitMessagePrefix": "feat(pr-checks){{#if isMajor}}!{{/if}}: "
     },
     {
       "description": "Action updates in reusable-trunk-code-quality",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/workflows/reusable-trunk-code-quality.yaml"],
+      "additionalBranchPrefix": "trunk-",
       "commitMessagePrefix": "feat(trunk){{#if isMajor}}!{{/if}}: "
     },
     {
       "description": "Action updates in trunk-tofu-init",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/actions/trunk-tofu-init/action.yaml"],
+      "additionalBranchPrefix": "tofu-init-",
       "commitMessagePrefix": "feat(tofu-init){{#if isMajor}}!{{/if}}: "
     }
   ]

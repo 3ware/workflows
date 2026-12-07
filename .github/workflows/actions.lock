@@ -11,7 +11,7 @@ workflows:
     '.github/workflows/lint.yaml': []
     '.github/workflows/pull-request-ci.yaml': []
     '.github/workflows/release.yaml':
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/reusable-pr-checks.yaml':
         - 'actions/checkout@v7.0.1'
@@ -30,7 +30,7 @@ workflows:
         - 'mattraks/delete-workflow-runs@v2.1.0'
     '.github/workflows/trunk-upgrade.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'trunk-io/trunk-action@v2.0.0'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':

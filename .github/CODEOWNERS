@@ -5,6 +5,7 @@
 # Keep in sync with auto-approve-path-filters in .github/workflows/pull-request-ci.yaml
 /.github/gh-actions-lock.version
 /.github/workflows/actions-lockfile-check.yaml
+/.github/workflows/actions.lock
 /.github/workflows/lint.yaml
 /.github/workflows/release.yaml
 /.github/workflows/scheduled.yaml
