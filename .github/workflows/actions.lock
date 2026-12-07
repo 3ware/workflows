@@ -15,7 +15,7 @@ workflows:
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/reusable-pr-checks.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'amannn/action-semantic-pull-request@v6.1.3'
         - 'lekman/auto-approve-action@v1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
@@ -24,7 +24,7 @@ workflows:
         - 'poseidon/wait-for-status-checks@v0.7.0'
     '.github/workflows/reusable-trunk-code-quality.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'trunk-io/trunk-action@v2.0.0'
     '.github/workflows/scheduled.yaml':
         - 'mattraks/delete-workflow-runs@v2.1.0'
