@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.1.0](https://github.com/3ware/workflows/compare/v7.0.0...v7.1.0) (2026-12-07)
+
+
+### Features
+
+* **pr-checks:** Update amannn/action-semantic-pull-request action to v6.1.3 ([#226](https://github.com/3ware/workflows/issues/226)) ([ab1c64a](https://github.com/3ware/workflows/commit/ab1c64ab55391cc7fc3de20de0b7294819d740d6))
+
+
+### Bug Fixes
+
+* **pr-checks:** Move checkout after validation ([#229](https://github.com/3ware/workflows/issues/229)) ([19d65a7](https://github.com/3ware/workflows/commit/19d65a75bee473a47e4f4f4f09602b80a32cda88))
+
 ## [7.0.0](https://github.com/3ware/workflows/compare/v6.1.0...v7.0.0) (2026-12-05)
 
 
