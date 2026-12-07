@@ -30,7 +30,6 @@ jobs:
   pr-title-check:
     name: PR Title Validation
     permissions:
-      contents: read
       pull-requests: write # Required to add comments on PRs
     runs-on: ubuntu-latest # Uses Docker container; cannot use ubuntu-slim
     timeout-minutes: 5
@@ -38,19 +37,15 @@ jobs:
       group: pr-title-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}
       cancel-in-progress: false
     env:
-      # Re-run checks when the PR title is corrected, except on renovate PRs or release PRs
+      # Re-run checks when the PR title is corrected, except on renovate PRs, release PRs or
+      # fork PRs (secrets and push access are unavailable for forks)
       RERUN_CHECKS: >-
         ${{ github.event.action == 'edited'
           && github.event.changes.title.from != null
+          && github.event.pull_request.head.repo.full_name == github.repository
           && github.event.pull_request.user.login != 'renovate[bot]'
           && github.event.pull_request.head.ref != 'release-please--branches--main' }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.ref }}
-
       - name: Validate PR title conforms to conventional spec
         id: validate-pr-title
         env:
@@ -109,6 +104,14 @@ jobs:
           client-id: ${{ secrets.github-app-id }}
           private-key: ${{ secrets.github-app-private-key }}
           permission-contents: write # Required to push commit to re-run checks
+
+      - name: Checkout
+        if: env.RERUN_CHECKS == 'true'
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Re-run Checks
         if: env.RERUN_CHECKS == 'true'
