@@ -26,7 +26,7 @@
       "description": "Action updates in trunk-tofu-init",
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/actions/trunk-tofu-init/action.yaml"],
-      "commitMessagePrefix": "feat(trunk-tofu-init){{#if isMajor}}!{{/if}}: "
+      "commitMessagePrefix": "feat(tofu-init){{#if isMajor}}!{{/if}}: "
     }
   ]
 }

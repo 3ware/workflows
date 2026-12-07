@@ -34,6 +34,7 @@ jobs:
         release
         renovate
         security
+        tofu-init
         trunk
     secrets:
       github-app-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
