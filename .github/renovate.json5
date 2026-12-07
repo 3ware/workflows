@@ -5,8 +5,12 @@
     {
       "description": "Actions within reusable workflows use feat prefix to trigger a release",
       "matchManagers": ["github-actions"],
-      "matchFileNames": [".github/workflows/reusable-*.yaml"],
-      "commitMessagePrefix": "feat(actions){{#if isMajor}}!{{/if}}: ",
+      "matchFileNames": [
+        ".github/workflows/reusable-*.yaml",
+        ".github/workflows/reusable-*.yml",
+        ".github/actions/**/action.yaml",
+        ".github/actions/**/action.yml"
+      ],
       // adding review-required prevents auto-approve workflow running
       "labels": ["reusable-workflow", "review-required"]
     },
@@ -21,6 +25,12 @@
       "matchManagers": ["github-actions"],
       "matchFileNames": [".github/workflows/reusable-trunk-code-quality.yaml"],
       "commitMessagePrefix": "feat(trunk){{#if isMajor}}!{{/if}}: "
+    },
+    {
+      "description": "Action updates in trunk-tofu-init",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/actions/trunk-tofu-init/action.yaml"],
+      "commitMessagePrefix": "feat(tofu-init){{#if isMajor}}!{{/if}}: "
     }
   ]
 }

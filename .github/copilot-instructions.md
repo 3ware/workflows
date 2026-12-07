@@ -33,6 +33,10 @@ This repository publishes reusable GitHub Actions workflows and composite action
 - Keep repo-specific linter configs in `.trunk/configs/`, rather than the repository root.
 - For linters shared by Trunk and CodeRabbit, keep CodeRabbit’s tool disabled where Trunk owns the corresponding check.
 
+### Maintenance
+
+- Ensure each reusable workflow (file name prefixed with `reusable-`) and composite action has a package rule in .github/renovate.json5 that overrides the preset’s labels and commitMessagePrefix.
+
 ## Project structure
 
 - `.github/workflows/reusable-*.yaml`: reusable workflows published for callers.
