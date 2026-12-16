@@ -30,6 +30,7 @@ This repository publishes reusable GitHub Actions workflows and composite action
 
 ### Linting and Formatting
 
+- Run `trunk check` to validate changes. Use `trunk fmt` to apply configured formatting when needed. The trunk executable is at `.trunk/tools/trunk` if it is not on `PATH`.
 - Keep repo-specific linter configs in `.trunk/configs/`, rather than the repository root.
 - For linters shared by Trunk and CodeRabbit, keep CodeRabbit’s tool disabled where Trunk owns the corresponding check.
 
