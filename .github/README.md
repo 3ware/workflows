@@ -84,7 +84,7 @@ jobs:
 
 ### Trunk Code Quality
 
-Runs [trunk code quality](https://docs.trunk.io/code-quality/overview), configured via the `.trunk/trunk.yaml` configuration file, on changes made via pull requests.
+Runs [Trunk Code Quality](https://docs.trunk.io/code-quality/overview), configured via `.trunk/trunk.yaml`, on pull request changes. It uses a GitHub App token to allow [zizmor online mode](https://docs.zizmor.sh/usage/#operating-modes) to audit reusable workflows and actions hosted in private repositories.
 
 #### Inputs
 
