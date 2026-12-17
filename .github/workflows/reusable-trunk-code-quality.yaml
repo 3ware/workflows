@@ -57,7 +57,7 @@ jobs:
       # 'online-mode' which allows reusable workflow checks
       - name: Get GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.github-app-id }}
           private-key: ${{ secrets.github-app-private-key }}
