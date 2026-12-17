@@ -33,7 +33,7 @@ jobs:
         id: verify-lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
         with:
-          args: --no-interactive
+          args: --no-interactive --verify
 
   update:
     needs: verify
