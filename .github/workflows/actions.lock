@@ -8,7 +8,9 @@ workflows:
         - 'actions/create-github-app-token@v3.4.0'
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'planetscale/ghcommit-action@v0.2.22'
-    '.github/workflows/lint.yaml': []
+    '.github/workflows/lint.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'trunk-io/trunk-action@v2.0.0'
     '.github/workflows/pull-request-ci.yaml': []
     '.github/workflows/release.yaml':
         - 'actions/create-github-app-token@v3.4.0'

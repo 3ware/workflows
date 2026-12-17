@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+
       - name: Verify Lockfile
         id: verify-lockfile
         uses: github/gh-actions-lock@verify/v0.5.1
@@ -36,9 +37,13 @@ jobs:
 
   update:
     needs: verify
-    # Override default 'success' status check with 'failure' and run only if the verify job failed
+    # Override default 'success' status check with 'failure'
+    # Run if the verify job failed in this repository - not for forks
     # https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions
-    if: ${{ failure() && needs.verify.result == 'failure' }}
+    if: >-
+      ${{ failure()
+          && needs.verify.result == 'failure'
+          && github.event.pull_request.head.repo.full_name == github.repository }}
     name: Update Lockfile
     permissions:
       contents: read # Required to checkout the repository
