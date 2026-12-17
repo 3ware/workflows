@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.2.0](https://github.com/3ware/workflows/compare/v7.1.0...v7.2.0) (2026-12-17)
+
+
+### Features
+
+* **pr-checks:** Update actions/create-github-app-token action to v3.4.0 ([#232](https://github.com/3ware/workflows/issues/232)) ([827533b](https://github.com/3ware/workflows/commit/827533b4edc24e48facd86ed7ef7c127d73a7caf))
+* **pr-checks:** Update amannn/action-semantic-pull-request action to v6.1.4 ([#231](https://github.com/3ware/workflows/issues/231)) ([ab326f2](https://github.com/3ware/workflows/commit/ab326f2682f19bfba57452285b2e49c0c18562cd))
+* **trunk:** Update actions/create-github-app-token action to v3.4.0 ([#233](https://github.com/3ware/workflows/issues/233)) ([84c0e61](https://github.com/3ware/workflows/commit/84c0e61ec9fcb4c0b77355c958b2e2f89180263f))
+
 ## [7.1.0](https://github.com/3ware/workflows/compare/v7.0.0...v7.1.0) (2026-12-07)
 
 
