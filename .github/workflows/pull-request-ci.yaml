@@ -36,6 +36,3 @@ jobs:
         security
         tofu-init
         trunk
-    secrets:
-      github-app-id: ${{ secrets.THREEWARE_RELEASE_APPLICATION_ID }}
-      github-app-private-key: ${{ secrets.THREEWARE_RELEASE_APPLICATION_PRIVATE_KEY }}

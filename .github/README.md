@@ -11,11 +11,10 @@ Contains [GitHub Action](https://docs.github.com/en/actions) [reusable workflows
   - [Reusable Workflows](#reusable-workflows)
     - [Pull Request Checks](#pull-request-checks)
       - [Inputs](#inputs)
-      - [Secrets](#secrets)
       - [Permissions](#permissions)
     - [Trunk Code Quality](#trunk-code-quality)
       - [Inputs](#inputs-1)
-      - [Secrets](#secrets-1)
+      - [Secrets](#secrets)
       - [Permissions](#permissions-1)
   - [Composite Actions](#composite-actions)
     - [Trunk tofu init](#trunk-tofu-init)
@@ -35,13 +34,6 @@ Runs the pull request checks used by 3ware repositories: validates the title aga
 - `auto-approve-allowed-authors` (required). Comma-separated GitHub usernames permitted for auto-approval.
 - `auto-approve-path-filters` (required). Comma-separated file patterns passed to the auto-approve action. A matching changed file can make a pull request eligible; this is not a substitute for CODEOWNERS.
 - `pr-title-scopes` (optional). Newline-delimited list of allowed Conventional Commit scopes. Leave empty to allow any scope.
-
-#### Secrets
-
-GitHub App credentials are required to trigger a check run when an incorrect pull request title is corrected. The App must have `contents: write` permission.
-
-- `github-app-id` (required)
-- `github-app-private-key` (required)
 
 #### Permissions
 
@@ -69,7 +61,7 @@ jobs:
       checks: read
       contents: write
       pull-requests: write
-    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@v7.0.0
+    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@v8.0.0
     with:
       auto-approve-allowed-authors: renovate[bot]
       auto-approve-path-filters: >-
@@ -77,9 +69,6 @@ jobs:
         .github/workflows/workflow.yaml
       pr-title-scopes: |
         actions
-    secrets:
-      github-app-id: ${{ secrets.GH_APP_ID }}
-      github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 ```
 
 ### Trunk Code Quality

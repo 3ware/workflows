@@ -15,13 +15,6 @@ on:
         description: Newline-delimited list of allowed scopes. Leave empty to allow any scope.
         type: string
         required: false
-    secrets:
-      github-app-id:
-        description: GitHub App client ID.
-        required: true
-      github-app-private-key:
-        description: GitHub App private key.
-        required: true
 
 # Disable permissions for all available scopes
 permissions: {}
