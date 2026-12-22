@@ -109,14 +109,14 @@ jobs:
           ignore_pattern: ^(?:PR Checks / )?(?:Status Checks|Auto-Approve PR|CodeRabbit)$
 
   auto-approve-pr:
-    needs: enforce-all-checks
+    needs: [pr-title-check, enforce-all-checks]
     # See: https://github.com/lekman/auto-approve-action/issues/42
     # Currently the action will exit with an error if it declines to approve
     # Set conditions to avoid this
     # auto-approve should only run on PRs created by bots and not on release-please branches
     # TODO: [#223]: Remove conditions once auto-approve-action#42 is resolved
     if: >-
-      github.event.action != 'edited'
+      (github.event.action != 'edited' || github.event.changes.title.from != null)
       && contains(fromJSON('["renovate[bot]", "3ware[bot]"]'), github.event.pull_request.user.login)
       && github.event.pull_request.head.ref != 'release-please--branches--main'
     name: Auto-Approve PR
@@ -127,7 +127,7 @@ jobs:
     timeout-minutes: 10
     concurrency:
       group: auto-approve-${{ github.workflow }}-${{ github.event.pull_request.head.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
       - name: Check current labels
         id: labels
